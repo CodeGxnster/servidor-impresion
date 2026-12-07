@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if paused %}
+<div class="aviso pausa">
+  <strong>Cola pausada.</strong> El agente no recogerá trabajos hasta reanudarla.
+</div>
+{% endif %}
+
+<div class="card">
+  <h2>Subir documento</h2>
+  <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data" class="fila">
+    <input id="file" name="file" type="file" accept=".pdf,.txt" required>
+    <button type="submit">Enviar a la cola</button>
+  </form>
+  <p class="ayuda">Formatos permitidos: PDF o TXT. Tamaño máximo: 10 MB.</p>
+</div>
+
+<div class="card">
+  <h2>Cola de impresión</h2>
+  <form method="post" action="{{ url_for('toggle_queue') }}" class="fila" style="margin-bottom: 14px;">
+    {% if paused %}
+      <button type="submit" class="secundario">Reanudar cola</button>
+    {% else %}
+      <button type="submit" class="secundario">Pausar cola</button>
+    {% endif %}
+    <span class="usuario">{{ jobs|length }} trabajo(s) en total</span>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Archivo</th>
+        <th>Estado</th>
+        <th>Enviado por</th>
+        <th>Fecha</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for job in jobs %}
+      <tr>
+        <td>{{ job.id }}</td>
+        <td>
+          {{ job.filename }}
+          {% if job.error %}<div class="usuario">Error: {{ job.error }}</div>{% endif %}
+        </td>
+        <td>
+          {% if job.status == 'pending' and paused %}
+            <span class="estado pendiente">Pausado</span>
+          {% elif job.status == 'pending' %}
+            <span class="estado pendiente">En espera</span>
+          {% elif job.status == 'printing' %}
+            <span class="estado imprimiendo">Imprimiendo</span>
+          {% elif job.status == 'printed' %}
+            <span class="estado impreso">Impreso</span>
+          {% elif job.status == 'cancelled' %}
+            <span class="estado cancelado">Cancelado</span>
+          {% else %}
+            <span class="estado fallido">Fallido</span>
+          {% endif %}
+        </td>
+        <td>{{ job.username }}</td>
+        <td class="usuario">{{ job.created_at }}</td>
+        <td>
+          {% if job.status in ('pending', 'printing') and (job.username == session.user or session.user == 'admin') %}
+          <form class="en-linea" method="post" action="{{ url_for('cancel_job', job_id=job.id) }}">
+            <button type="submit" class="peligro">Cancelar</button>
+          </form>
+          {% elif job.status in ('failed', 'cancelled') and session.user == 'admin' %}
+          <form class="en-linea" method="post" action="{{ url_for('retry_job', job_id=job.id) }}">
+            <button type="submit" class="secundario">Reintentar</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="vacio">Todavía no hay documentos en la cola.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<script>
+  // Actualiza la cola automaticamente, salvo que el usuario este eligiendo un archivo.
+  setInterval(function () {
+    var input = document.getElementById('file');
+    if (!input || !input.files || input.files.length === 0) {
+      window.location.reload();
+    }
+  }, 8000);
+</script>
+{% endblock %}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servidor de Impresión</title>
+  <style>
+    :root {
+      --azul: #1f4e79;
+      --azul-claro: #eaf2fa;
+      --borde: #d6dee8;
+      --texto: #1c2733;
+      --gris: #64748b;
+      --verde: #1a7f4b;
+      --rojo: #b42318;
+      --amarillo: #9a6700;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f4f7fb;
+      color: var(--texto);
+    }
+    header {
+      background: var(--azul);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header h1 { font-size: 18px; margin: 0; }
+    header a { color: #fff; }
+    main { max-width: 960px; margin: 24px auto; padding: 0 16px 40px; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    h2 { font-size: 16px; margin: 0 0 12px; }
+    .fila { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    input[type=file] { max-width: 100%; }
+    input[type=text], input[type=password] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    button, .boton {
+      background: var(--azul);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    button.secundario { background: #fff; color: var(--azul); border: 1px solid var(--azul); }
+    button.peligro { background: var(--rojo); }
+    button:disabled { opacity: .5; cursor: default; }
+    .aviso { padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-size: 14px; }
+    .aviso.ok { background: #e8f6ee; color: var(--verde); }
+    .aviso.error { background: #fdecea; color: var(--rojo); }
+    .pausa { background: #fff4d6; color: var(--amarillo); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+    th { color: var(--gris); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    .estado { font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+    .pendiente { background: #fff4d6; color: var(--amarillo); }
+    .imprimiendo { background: #e0efff; color: var(--azul); }
+    .impreso { background: #e8f6ee; color: var(--verde); }
+    .cancelado { background: #eceff3; color: var(--gris); }
+    .fallido { background: #fdecea; color: var(--rojo); }
+    .usuario { color: var(--gris); font-size: 12px; }
+    .vacio { color: var(--gris); text-align: center; padding: 26px 0; }
+    form.en-linea { display: inline; }
+    .login { max-width: 380px; margin: 60px auto; }
+    .login h1 { text-align: center; font-size: 20px; margin-bottom: 18px; }
+    .login label { display: block; font-size: 13px; color: var(--gris); margin: 10px 0 4px; }
+    .login button { width: 100%; margin-top: 16px; }
+    .ayuda { color: var(--gris); font-size: 12px; margin-top: 10px; }
+    @media (max-width: 640px) {
+      th:nth-child(4), td:nth-child(4) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  {% if session.user %}
+  <header>
+    <h1>Servidor de Impresión</h1>
+    <div>
+      {{ session.user }}
+      · <a href="{{ url_for('logout') }}">Salir</a>
+    </div>
+  </header>
+  {% endif %}
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="aviso {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
