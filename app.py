@@ -128,7 +128,7 @@ def login_required(view):
         if "user" not in session:
             if request.path.startswith("/api/"):
                 return jsonify(error="No autorizado"), 401
-            flash("Debes iniciar sesion para continuar.", "error")
+            flash("Debes iniciar sesión para continuar.", "error")
             return redirect(url_for("login"))
         return view(*args, **kwargs)
 
@@ -140,7 +140,7 @@ def agent_required(view):
     def wrapper(*args, **kwargs):
         token = request.headers.get("X-Agent-Token", "")
         if not secrets.compare_digest(token, AGENT_TOKEN):
-            return jsonify(error="Token de agente invalido"), 401
+            return jsonify(error="Token de agente inválido"), 401
         return view(*args, **kwargs)
 
     return wrapper
@@ -157,7 +157,7 @@ def login():
         if username in USERS and secrets.compare_digest(USERS[username], password):
             session["user"] = username
             return redirect(url_for("index"))
-        flash("Usuario o contrasena incorrectos.", "error")
+        flash("Usuario o contraseña incorrectos.", "error")
 
     return render_template("login.html")
 
@@ -206,7 +206,7 @@ def upload():
     )
     db.commit()
 
-    flash(f'"{original_name}" se agrego a la cola de impresion.', "ok")
+    flash(f'"{original_name}" se agregó a la cola de impresión.', "ok")
     return redirect(url_for("index"))
 
 
@@ -233,7 +233,7 @@ def cancel_job(job_id):
         abort(404)
 
     if job["status"] in ("printed", "cancelled"):
-        flash("Ese trabajo ya termino y no se puede cancelar.", "error")
+        flash("Ese trabajo ya terminó y no se puede cancelar.", "error")
         return redirect(url_for("index"))
 
     if job["username"] != session["user"] and not is_admin():
@@ -322,7 +322,7 @@ def api_status(job_id):
     data = request.get_json(silent=True) or {}
     status = data.get("status")
     if status not in ("printed", "failed"):
-        return jsonify(error="Estado invalido"), 400
+        return jsonify(error="Estado inválido"), 400
 
     db = get_db()
     job = db.execute("SELECT id FROM jobs WHERE id = ?", (job_id,)).fetchone()
@@ -339,7 +339,7 @@ def api_status(job_id):
 
 @app.errorhandler(413)
 def too_large(_error):
-    flash(f"El archivo supera el limite de {MAX_UPLOAD_MB} MB.", "error")
+    flash(f"El archivo supera el límite de {MAX_UPLOAD_MB} MB.", "error")
     return redirect(url_for("index")), 303
 
 
