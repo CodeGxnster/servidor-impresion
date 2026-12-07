@@ -43,6 +43,8 @@ python agent.py --server http://localhost:5000 --token token-agente-123 --dry-ru
 
 ## Despliegue en Render
 
+Servidor en producción: **https://servidor-impresion-noez.onrender.com**
+
 1. Subir el proyecto a GitHub (este repositorio).
 2. En Render: **New → Web Service** y conectar el repositorio.
 3. Configuración:

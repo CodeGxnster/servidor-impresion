@@ -6,7 +6,7 @@ Esta guía explica cómo conectarse y usar el servidor desplegado en Render.
 
 | Dato | Valor |
 |---|---|
-| URL pública | `https://PEGAR-AQUI-LA-URL.onrender.com` |
+| URL pública | `https://servidor-impresion-noez.onrender.com` |
 | Usuario administrador | `admin` / `admin123` |
 | Cliente remoto 1 (Integrante 3) | `cliente1` / `cliente123` |
 | Cliente remoto 2 (Integrante 4) | `cliente2` / `cliente123` |
@@ -49,7 +49,7 @@ Esta guía explica cómo conectarse y usar el servidor desplegado en Render.
 3. Primero hacer una **prueba sin imprimir** para confirmar la conexión:
 
    ```bash
-   python agent.py --server https://PEGAR-AQUI-LA-URL.onrender.com --token token-agente-123 --dry-run
+   python agent.py --server https://servidor-impresion-noez.onrender.com --token token-agente-123 --dry-run
    ```
 
    Cuando alguien suba un documento, en la consola debe aparecer:
@@ -64,13 +64,13 @@ Esta guía explica cómo conectarse y usar el servidor desplegado en Render.
    **Windows** (usa la impresora predeterminada del sistema):
 
    ```bash
-   python agent.py --server https://PEGAR-AQUI-LA-URL.onrender.com --token token-agente-123
+   python agent.py --server https://servidor-impresion-noez.onrender.com --token token-agente-123
    ```
 
    **Linux/macOS** (indicar el nombre exacto de la impresora):
 
    ```bash
-   python agent.py --server https://PEGAR-AQUI-LA-URL.onrender.com --token token-agente-123 --printer "Nombre de la impresora"
+   python agent.py --server https://servidor-impresion-noez.onrender.com --token token-agente-123 --printer "Nombre de la impresora"
    ```
 
    Para ver el nombre en Linux: `lpstat -p -d`.
