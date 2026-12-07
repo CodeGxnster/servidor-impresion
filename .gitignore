@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Datos locales (cola y archivos subidos)
+data/
+
+# Entorno
+.env
+
+# Sistema
+.DS_Store
