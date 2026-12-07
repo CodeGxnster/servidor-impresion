@@ -146,6 +146,8 @@ Esta guía explica cómo conectarse y usar el servidor desplegado en Render.
    | `APP_USERS` | `admin:clave123,cliente1:clave123,cliente2:clave123` | Usuarios y contraseñas. |
 
 5. **Create Web Service**. Esperar el estado `Live` y copiar la URL.
+
+   > Si el repositorio no está enlazado con la GitHub App de Render, los nuevos commits no se despliegan automáticamente. En ese caso usar **Manual Deploy → Deploy latest commit** en el panel del servicio.
 6. Compartir la URL y las credenciales con el equipo (actualizar esta guía).
 7. Capturas para el informe:
    - Panel de Render con el servicio en estado **Live**.

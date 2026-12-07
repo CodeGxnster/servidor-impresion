@@ -58,6 +58,8 @@ Servidor en producción: **https://servidor-impresion-noez.onrender.com**
    - `APP_USERS`: usuarios en formato `admin:clave,cliente1:clave,cliente2:clave`.
 5. Crear el servicio y copiar la URL pública (`https://...onrender.com`).
 
+> Si el repositorio no está conectado a la GitHub App de Render, los cambios subidos a GitHub no se despliegan solos: usar **Manual Deploy → Deploy latest commit** en el panel de Render.
+
 > Nota: el plan gratuito de Render usa disco efímero. La cola y los archivos se reinician si el servicio se reinicia o se vuelve a desplegar. Es suficiente para la práctica, pero hay que subir los documentos de nuevo después de un reinicio.
 
 ## Documentación
