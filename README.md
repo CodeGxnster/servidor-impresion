@@ -25,6 +25,7 @@ templates/          Interfaz web (login y cola)
 requirements.txt    Dependencias
 Procfile            Comando de arranque para Render
 GUIA_EQUIPO.md      Guía de conexión y uso para los integrantes
+docs/               Diagrama de arquitectura e informe técnico de una página
 ```
 
 ## Ejecutar localmente
@@ -75,3 +76,8 @@ Servidor en producción: **https://servidor-impresion-noez.onrender.com**
 ## Documentación
 
 La guía paso a paso para los cuatro integrantes está en [`GUIA_EQUIPO.md`](GUIA_EQUIPO.md).
+
+En [`docs/`](docs/) están los entregables de arquitectura:
+
+- Diagrama: `arquitectura.svg`, `arquitectura.png` y `arquitectura.pdf`.
+- Informe técnico de una página: `informe_tecnico.pdf` (fuente en `informe_tecnico.md`).
