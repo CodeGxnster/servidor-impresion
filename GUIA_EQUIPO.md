@@ -22,6 +22,7 @@ Esta guía explica cómo conectarse y usar el servidor desplegado en Render.
 
 - Windows 10 u 11.
 - Python 3.10 o superior instalado, marcando **Add Python to PATH** durante la instalación.
+- No hace falta instalar Adobe ni otro visor: el instalador descarga SumatraPDF portátil.
 - Impresora instalada y configurada como predeterminada en Windows.
 - El equipo encendido y con internet durante la práctica.
 
@@ -31,7 +32,7 @@ Esta guía explica cómo conectarse y usar el servidor desplegado en Render.
 
 2. Hacer doble clic en `Iniciar_Cliente.bat`.
 
-   - La primera vez crea el entorno virtual, instala las dependencias y puede tardar 1-2 minutos.
+   - La primera vez crea el entorno virtual, instala las dependencias y descarga el visor de PDF (16 MB). Puede tardar 1-2 minutos.
    - Al terminar se abre la ventana **Cliente de impresion** y se conecta sola al servidor.
 
 3. En la ventana debe aparecer `Estado: Esperando trabajos`. No hay que escribir nada: la URL y el token ya vienen configurados.
@@ -43,31 +44,11 @@ Esta guía explica cómo conectarse y usar el servidor desplegado en Render.
 ### Si no imprime
 
 - Verificar que la impresora esté instalada y marcada como predeterminada en Windows.
+- Para PDF, el cliente usa `tools\SumatraPDF.exe`. Si esa carpeta no existe, ejecutar de nuevo `Iniciar_Cliente.bat` para descargarlo.
 - Revisar el registro de la ventana: si dice `Token invalido`, el token no coincide con Render.
 - Si dice `Sin conexion`, esperar: el plan gratuito de Render puede tardar hasta 1 minuto en despertar.
 - Si la ventana no abre, revisar el archivo `error.log` en la misma carpeta.
 
-### Uso por consola (Linux/macOS o prueba sin impresora)
-
-```bash
-python agent.py --server https://servidor-impresion-noez.onrender.com --token token-agente-123 --dry-run
-```
-
-Para imprimir de verdad:
-
-**Windows** (usa la impresora predeterminada):
-
-```bash
-python agent.py --server https://servidor-impresion-noez.onrender.com --token token-agente-123
-```
-
-**Linux/macOS** (indicar el nombre exacto de la impresora):
-
-```bash
-python agent.py --server https://servidor-impresion-noez.onrender.com --token token-agente-123 --printer "Nombre de la impresora"
-```
-
-Para ver el nombre en Linux: `lpstat -p -d`.
 
 ### Recomendaciones para la demo
 
@@ -165,7 +146,7 @@ Todas requieren el encabezado `X-Agent-Token: <AGENT_TOKEN>`.
 | La página tarda en cargar | El servicio gratuito estaba dormido; esperar y recargar. |
 | El trabajo queda en **En espera** | Verificar que la cola no esté pausada y que el agente esté corriendo. |
 | El trabajo queda en **Imprimiendo** y no sale | El agente se cerró o la impresora falló. Revisar la consola; el administrador puede **Reintentar** si queda **Fallido**. |
-| En Windows no imprime | La impresora debe ser la predeterminada y el PDF debe abrirse con un programa que soporte la acción *Imprimir* (Edge, Acrobat). |
+| En Windows no imprime | Verificar que la impresora sea la predeterminada. El cliente imprime PDF con SumatraPDF portátil (`tools\SumatraPDF.exe`), que descarga `Iniciar_Cliente.bat`. |
 | `Solo se permiten archivos PDF o TXT` | Convertir el documento a PDF antes de subirlo. |
 | La cola se vació después de un rato | Render gratuito reinicia el disco; volver a subir los documentos durante la demo. |
 | Error 413 | El archivo supera los 10 MB; comprimirlo o reducirlo. |

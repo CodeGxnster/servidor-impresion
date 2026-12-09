@@ -49,7 +49,7 @@ python agent.py --server http://localhost:5000 --token token-agente-123 --dry-ru
 1. Descargar el repositorio y descomprimirlo.
 2. Doble clic en `Iniciar_Cliente.bat`.
 
-La primera vez crea el entorno virtual e instala las dependencias; después abre la ventana del cliente y se conecta automáticamente. Requiere Python 3.10 o superior instalado con la opción **Add Python to PATH**.
+La primera vez crea el entorno virtual, instala las dependencias y descarga SumatraPDF portátil para imprimir los PDF; después abre la ventana del cliente y se conecta automáticamente. Requiere Python 3.10 o superior instalado con la opción **Add Python to PATH**.
 
 ## Despliegue en Render
 
