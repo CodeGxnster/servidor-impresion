@@ -7,6 +7,7 @@ venv/
 # Datos locales (cola y archivos subidos)
 data/
 error.log
+tools/
 
 # Entorno
 .env

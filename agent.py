@@ -21,6 +21,8 @@ from pathlib import Path
 
 import requests
 
+SUMATRA_PATH = Path(__file__).resolve().parent / "tools" / "SumatraPDF.exe"
+
 
 def send_to_printer(file_path, printer, dry_run):
     """Envia un archivo a la impresora local."""
@@ -29,9 +31,25 @@ def send_to_printer(file_path, printer, dry_run):
         return
 
     system = platform.system()
+    file_path = Path(file_path)
 
     if system == "Windows":
-        # Usa la aplicacion predeterminada y la impresora predeterminada.
+        # SumatraPDF se descarga con Iniciar_Cliente.bat y no necesita instalacion.
+        if SUMATRA_PATH.exists():
+            command = [str(SUMATRA_PATH), "-silent"]
+            if printer:
+                command += ["-print-to", printer]
+            else:
+                command += ["-print-to-default"]
+            command.append(str(file_path))
+            subprocess.run(command, check=True, timeout=180)
+            return
+
+        # Sin SumatraPDF: TXT con Notepad y el resto con el visor predeterminado.
+        if file_path.suffix.lower() == ".txt":
+            subprocess.run(["notepad.exe", "/p", str(file_path)], check=True)
+            return
+
         os.startfile(str(file_path), "print")
         return
 
