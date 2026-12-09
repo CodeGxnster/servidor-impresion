@@ -77,7 +77,14 @@ Servidor en producción: **https://servidor-impresion-noez.onrender.com**
 
 La guía paso a paso para los cuatro integrantes está en [`GUIA_EQUIPO.md`](GUIA_EQUIPO.md).
 
-En [`docs/`](docs/) están los entregables de arquitectura:
+En [`docs/`](docs/) están las fuentes y los entregables de arquitectura:
 
-- Diagrama: `arquitectura.svg`, `arquitectura.png` y `arquitectura.pdf`.
-- Informe técnico de una página: `informe_tecnico.pdf` (fuente en `informe_tecnico.md`).
+- Diagrama: `arquitectura.svg` (editable), con `arquitectura.png` y `arquitectura.pdf` generados.
+- Informe de una página: `informe_tecnico.md` (editable) e `informe_tecnico.pdf` generado.
+
+Para regenerar el PNG y los PDF:
+
+```bash
+pip install -r docs/requirements.txt
+python docs/generar_documentos.py
+```
