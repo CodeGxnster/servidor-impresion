@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#2f6fa8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#1f7a4d"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#ffffff"/>
+
+  <text x="55" y="55" font-size="29" font-weight="bold" fill="#16324f">Arquitectura del servidor de impresión remota</text>
+  <text x="57" y="84" font-size="14" fill="#5b6b7c">Navegador web → servidor en la nube → agente local → impresora física</text>
+
+  <!-- CLIENTES -->
+  <rect x="50" y="120" width="370" height="620" rx="14" fill="#f6faff" stroke="#c9d6e4" stroke-width="1.5"/>
+  <text x="72" y="157" font-size="18" font-weight="bold" fill="#16324f">Clientes remotos</text>
+  <text x="72" y="178" font-size="12" fill="#5b6b7c">Navegador · sesión autenticada</text>
+
+  <!-- Tarjeta Integrante 3 -->
+  <rect x="70" y="200" width="330" height="112" rx="10" fill="#ffffff" stroke="#d5e1ee"/>
+  <g stroke="#2f6fa8" fill="#ffffff" stroke-width="2">
+    <rect x="90" y="224" width="66" height="46" rx="4"/>
+    <line x1="90" y1="236" x2="156" y2="236"/>
+    <rect x="116" y="270" width="14" height="10" fill="#2f6fa8" stroke="none"/>
+    <line x1="106" y1="282" x2="140" y2="282" stroke-width="3"/>
+  </g>
+  <line x1="100" y1="246" x2="132" y2="246" stroke="#9fb8cf" stroke-width="2"/>
+  <line x1="100" y1="254" x2="146" y2="254" stroke="#9fb8cf" stroke-width="2"/>
+  <text x="178" y="238" font-size="15" font-weight="bold" fill="#16324f">Integrante 3</text>
+  <text x="178" y="259" font-size="12" fill="#5b6b7c">cliente1 · PC remota 1</text>
+  <text x="178" y="278" font-size="11" fill="#2f6fa8">solo sus propios trabajos</text>
+
+  <!-- Tarjeta Integrante 4 -->
+  <rect x="70" y="335" width="330" height="112" rx="10" fill="#ffffff" stroke="#d5e1ee"/>
+  <g stroke="#2f6fa8" fill="#ffffff" stroke-width="2">
+    <rect x="90" y="359" width="66" height="46" rx="4"/>
+    <line x1="90" y1="371" x2="156" y2="371"/>
+    <rect x="116" y="405" width="14" height="10" fill="#2f6fa8" stroke="none"/>
+    <line x1="106" y1="417" x2="140" y2="417" stroke-width="3"/>
+  </g>
+  <line x1="100" y1="381" x2="132" y2="381" stroke="#9fb8cf" stroke-width="2"/>
+  <line x1="100" y1="389" x2="146" y2="389" stroke="#9fb8cf" stroke-width="2"/>
+  <text x="178" y="373" font-size="15" font-weight="bold" fill="#16324f">Integrante 4</text>
+  <text x="178" y="394" font-size="12" fill="#5b6b7c">cliente2 · PC remota 2</text>
+  <text x="178" y="413" font-size="11" fill="#2f6fa8">pausa y cancelación de cola</text>
+
+  <!-- Tarjeta Integrante 2 -->
+  <rect x="70" y="470" width="330" height="112" rx="10" fill="#ffffff" stroke="#d5e1ee"/>
+  <g stroke="#2f6fa8" fill="#ffffff" stroke-width="2">
+    <rect x="90" y="494" width="66" height="46" rx="4"/>
+    <line x1="90" y1="506" x2="156" y2="506"/>
+    <rect x="116" y="540" width="14" height="10" fill="#2f6fa8" stroke="none"/>
+    <line x1="106" y1="552" x2="140" y2="552" stroke-width="3"/>
+  </g>
+  <line x1="100" y1="516" x2="132" y2="516" stroke="#9fb8cf" stroke-width="2"/>
+  <line x1="100" y1="524" x2="146" y2="524" stroke="#9fb8cf" stroke-width="2"/>
+  <text x="178" y="508" font-size="15" font-weight="bold" fill="#16324f">Integrante 2</text>
+  <text x="178" y="529" font-size="12" fill="#5b6b7c">admin · despliegue</text>
+  <text x="178" y="548" font-size="11" fill="#2f6fa8">reintento y control total</text>
+
+  <text x="72" y="628" font-size="12" fill="#5b6b7c">PDF / TXT · máximo 10 MB</text>
+  <text x="72" y="650" font-size="12" fill="#5b6b7c">HTTPS · cookie de sesión</text>
+  <text x="72" y="672" font-size="12" fill="#5b6b7c">Estados: en espera, imprimiendo,</text>
+  <text x="72" y="690" font-size="12" fill="#5b6b7c">impreso, cancelado, fallido</text>
+
+  <!-- BUS CLIENTES -->
+  <g stroke="#2f6fa8" stroke-width="2.5" fill="none">
+    <path d="M400,256 L430,256"/>
+    <path d="M400,391 L430,391"/>
+    <path d="M400,526 L430,526"/>
+    <path d="M430,256 L430,526"/>
+  </g>
+  <line x1="430" y1="391" x2="460" y2="391" stroke="#2f6fa8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="446" y="380" font-size="10" fill="#2f6fa8" text-anchor="middle">HTTPS</text>
+
+  <!-- NUBE -->
+  <path d="M520,480 C480,480 458,452 474,424 C454,388 482,352 516,356 C526,316 576,306 600,336 C626,306 680,316 690,356 C726,360 736,406 710,430 C730,460 704,486 674,480 Z"
+        fill="#eef5fb" stroke="#2f6fa8" stroke-width="2.5"/>
+  <text x="590" y="400" font-size="22" font-weight="bold" fill="#16324f" text-anchor="middle">Internet</text>
+  <text x="590" y="426" font-size="12" fill="#2f6fa8" text-anchor="middle">HTTPS / TLS</text>
+
+  <line x1="722" y1="400" x2="772" y2="400" stroke="#2f6fa8" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="747" y="388" font-size="10" fill="#2f6fa8" text-anchor="middle">HTTPS</text>
+
+  <!-- RENDER -->
+  <rect x="780" y="120" width="360" height="620" rx="14" fill="#f7fbff" stroke="#c9d6e4" stroke-width="1.5"/>
+  <text x="802" y="157" font-size="18" font-weight="bold" fill="#16324f">Render · Plan Free</text>
+  <text x="802" y="178" font-size="12" fill="#5b6b7c">Servicio web · región Ohio</text>
+
+  <!-- Rack -->
+  <rect x="802" y="202" width="92" height="116" rx="7" fill="#ffffff" stroke="#2f6fa8" stroke-width="2"/>
+  <g fill="#eef5fb" stroke="#9fb8cf" stroke-width="1.5">
+    <rect x="812" y="214" width="72" height="24" rx="3"/>
+    <rect x="812" y="246" width="72" height="24" rx="3"/>
+    <rect x="812" y="278" width="72" height="24" rx="3"/>
+  </g>
+  <g fill="#1f7a4d">
+    <circle cx="874" cy="226" r="3.5"/>
+    <circle cx="874" cy="258" r="3.5"/>
+    <circle cx="874" cy="290" r="3.5" fill="#b45309"/>
+  </g>
+  <text x="820" y="231" font-size="10" fill="#2f6fa8">API</text>
+  <text x="820" y="263" font-size="10" fill="#2f6fa8">WEB</text>
+  <text x="820" y="295" font-size="10" fill="#2f6fa8">DB</text>
+
+  <text x="912" y="224" font-size="15" font-weight="bold" fill="#16324f">Python 3</text>
+  <text x="912" y="247" font-size="12.5" fill="#334155">Flask 3 · Gunicorn</text>
+  <text x="912" y="269" font-size="12.5" fill="#334155">SQLite · archivos</text>
+  <text x="912" y="291" font-size="11" fill="#5b6b7c">1 worker · timeout 120 s</text>
+
+  <line x1="802" y1="320" x2="1118" y2="320" stroke="#d5e1ee"/>
+
+  <text x="802" y="346" font-size="13" font-weight="bold" fill="#16324f">Cola de impresión</text>
+  <rect x="802" y="358" width="100" height="26" rx="13" fill="#fff4d6"/>
+  <text x="852" y="376" font-size="11" fill="#9a6700" text-anchor="middle">En espera</text>
+  <rect x="912" y="358" width="112" height="26" rx="13" fill="#e0efff"/>
+  <text x="968" y="376" font-size="11" fill="#2f6fa8" text-anchor="middle">Imprimiendo</text>
+  <rect x="1034" y="358" width="84" height="26" rx="13" fill="#e8f6ee"/>
+  <text x="1076" y="376" font-size="11" fill="#1f7a4d" text-anchor="middle">Impreso</text>
+
+  <line x1="802" y1="402" x2="1118" y2="402" stroke="#d5e1ee"/>
+
+  <text x="802" y="428" font-size="13" font-weight="bold" fill="#16324f">API del agente</text>
+  <text x="802" y="452" font-size="11" fill="#334155" font-family="DejaVu Sans Mono, monospace">GET  /api/jobs/next</text>
+  <text x="802" y="472" font-size="11" fill="#334155" font-family="DejaVu Sans Mono, monospace">GET  /api/jobs/&lt;id&gt;/download</text>
+  <text x="802" y="492" font-size="11" fill="#334155" font-family="DejaVu Sans Mono, monospace">POST /api/jobs/&lt;id&gt;/status</text>
+  <text x="802" y="515" font-size="11" fill="#5b6b7c">Header: X-Agent-Token</text>
+
+  <line x1="802" y1="536" x2="1118" y2="536" stroke="#d5e1ee"/>
+
+  <text x="802" y="562" font-size="12" font-weight="bold" fill="#b45309">Almacenamiento efímero</text>
+  <text x="802" y="582" font-size="11" fill="#5b6b7c">La cola se reinicia en cada redeploy</text>
+  <text x="802" y="600" font-size="11" fill="#5b6b7c">o al reiniciar el servicio.</text>
+
+  <text x="802" y="626" font-size="10" fill="#5b6b7c">URL pública</text>
+  <rect x="802" y="634" width="316" height="42" rx="8" fill="#eef5fb" stroke="#d5e1ee"/>
+  <text x="818" y="660" font-size="10.5" fill="#16324f" font-family="DejaVu Sans Mono, monospace">servidor-impresion-noez.onrender.com</text>
+
+  <text x="960" y="706" font-size="11" fill="#5b6b7c" text-anchor="middle">HTTPS administrado por Render</text>
+
+  <!-- PC INTEGRANTE 1 -->
+  <rect x="1210" y="120" width="340" height="340" rx="14" fill="#f3fbf6" stroke="#c9d6e4" stroke-width="1.5"/>
+  <text x="1232" y="157" font-size="18" font-weight="bold" fill="#16324f">PC Integrante 1</text>
+  <text x="1232" y="178" font-size="12" fill="#5b6b7c">Red local · Windows 10/11</text>
+
+  <g stroke="#1f7a4d" fill="#ffffff" stroke-width="2">
+    <rect x="1232" y="204" width="126" height="86" rx="6"/>
+    <line x1="1232" y1="222" x2="1358" y2="222"/>
+    <rect x="1282" y="290" width="26" height="14" fill="#1f7a4d" stroke="none"/>
+    <line x1="1264" y1="306" x2="1326" y2="306" stroke-width="4"/>
+  </g>
+  <circle cx="1295" cy="252" r="21" fill="#e8f6ee" stroke="#1f7a4d" stroke-width="1.5"/>
+  <text x="1295" y="258" font-size="14" font-weight="bold" fill="#1f7a4d" text-anchor="middle">A</text>
+
+  <text x="1378" y="224" font-size="14" font-weight="bold" fill="#16324f">Agente Python</text>
+  <text x="1378" y="245" font-size="11.5" fill="#334155">Tkinter / consola</text>
+  <text x="1378" y="265" font-size="11" fill="#5b6b7c">IP local fija (LAN)</text>
+  <text x="1378" y="284" font-size="11" fill="#5b6b7c">Requests · polling</text>
+
+  <line x1="1232" y1="330" x2="1528" y2="330" stroke="#cfe5d8"/>
+
+  <text x="1232" y="356" font-size="12" fill="#334155">Consulta cada 3 segundos</text>
+  <text x="1232" y="377" font-size="12" fill="#334155">Descarga el archivo y reporta estado</text>
+  <text x="1232" y="398" font-size="12" fill="#334155">Imprime con SumatraPDF portátil</text>
+  <text x="1232" y="424" font-size="11" fill="#1f7a4d">Sin instalar visor de PDF</text>
+
+  <!-- FLECHA RENDER - PC -->
+  <line x1="1140" y1="300" x2="1204" y2="300" stroke="#2f6fa8" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="1172" y="287" font-size="10" fill="#2f6fa8" text-anchor="middle">API REST</text>
+
+  <!-- IMPRESORA -->
+  <rect x="1240" y="535" width="310" height="225" rx="14" fill="#fafbfc" stroke="#c9d6e4" stroke-width="1.5"/>
+
+  <rect x="1314" y="552" width="160" height="20" rx="3" fill="#ffffff" stroke="#16324f" stroke-width="2"/>
+  <line x1="1328" y1="560" x2="1460" y2="560" stroke="#9fb8cf" stroke-width="1.5"/>
+  <rect x="1314" y="568" width="160" height="72" rx="8" fill="#eef2f7" stroke="#16324f" stroke-width="2"/>
+  <rect x="1332" y="610" width="124" height="10" rx="2" fill="#cbd5e1"/>
+  <circle cx="1450" cy="586" r="4" fill="#1f7a4d"/>
+  <path d="M1348,628 L1424,628 L1424,666 L1348,666 Z" fill="#ffffff" stroke="#9fb8cf" stroke-width="1.5"/>
+  <g stroke="#cbd5e1" stroke-width="2">
+    <line x1="1360" y1="638" x2="1412" y2="638"/>
+    <line x1="1360" y1="648" x2="1412" y2="648"/>
+    <line x1="1360" y1="658" x2="1400" y2="658"/>
+  </g>
+
+  <text x="1395" y="706" font-size="16" font-weight="bold" fill="#16324f" text-anchor="middle">Impresora física</text>
+  <text x="1395" y="728" font-size="11.5" fill="#5b6b7c" text-anchor="middle">USB / Wi-Fi · predeterminada</text>
+
+  <line x1="1380" y1="460" x2="1380" y2="528" stroke="#1f7a4d" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <text x="1380" y="500" font-size="10" fill="#1f7a4d" text-anchor="middle">USB / Wi-Fi</text>
+
+  <text x="800" y="812" font-size="12" fill="#5b6b7c" text-anchor="middle">Los clientes suben el documento por HTTPS; el agente lo descarga y lo envía a la impresora predeterminada.</text>
+</svg>
