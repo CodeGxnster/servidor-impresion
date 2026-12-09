@@ -20,72 +20,65 @@ Esta guía explica cómo conectarse y usar el servidor desplegado en Render.
 
 ### Requisitos
 
-- Python 3.10 o superior instalado en Windows/Linux.
-- Impresora instalada y funcionando (hacer una impresión de prueba desde el bloc de notas).
-- El equipo encendido y con internet mientras dure la práctica.
+- Windows 10 u 11.
+- Python 3.10 o superior instalado, marcando **Add Python to PATH** durante la instalación.
+- Impresora instalada y configurada como predeterminada en Windows.
+- El equipo encendido y con internet durante la práctica.
 
-### Instalación del agente
+### Inicio rápido
 
-1. Descargar el repositorio (botón **Code → Download ZIP**) y descomprimirlo, o clonarlo:
+1. Descargar el repositorio (botón **Code → Download ZIP**) y descomprimirlo.
 
-   ```bash
-   git clone https://github.com/CodeGxnster/servidor-impresion.git
-   cd servidor-impresion
-   ```
+2. Hacer doble clic en `Iniciar_Cliente.bat`.
 
-2. Crear un entorno virtual e instalar dependencias:
+   - La primera vez crea el entorno virtual, instala las dependencias y puede tardar 1-2 minutos.
+   - Al terminar se abre la ventana **Cliente de impresion** y se conecta sola al servidor.
 
-   ```bash
-   python -m venv .venv
-   ```
+3. En la ventana debe aparecer `Estado: Esperando trabajos`. No hay que escribir nada: la URL y el token ya vienen configurados.
 
-   - Windows: `.venv\Scripts\activate`
-   - Linux/macOS: `source .venv/bin/activate`
+4. Cuando un cliente suba un documento, el registro mostrará el trabajo y `Enviado a la impresora`. La hoja debe salir por la impresora predeterminada.
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+5. Dejar la ventana abierta durante toda la demo. El botón **Detener** pausa el cliente y **Iniciar** lo vuelve a conectar.
 
-3. Primero hacer una **prueba sin imprimir** para confirmar la conexión:
+### Si no imprime
 
-   ```bash
-   python agent.py --server https://servidor-impresion-noez.onrender.com --token token-agente-123 --dry-run
-   ```
+- Verificar que la impresora esté instalada y marcada como predeterminada en Windows.
+- Revisar el registro de la ventana: si dice `Token invalido`, el token no coincide con Render.
+- Si dice `Sin conexion`, esperar: el plan gratuito de Render puede tardar hasta 1 minuto en despertar.
+- Si la ventana no abre, revisar el archivo `error.log` en la misma carpeta.
 
-   Cuando alguien suba un documento, en la consola debe aparecer:
+### Uso por consola (Linux/macOS o prueba sin impresora)
 
-   ```
-   Trabajo #1: prueba.pdf
-     [dry-run] Se imprimiria: /tmp/...
-   ```
+```bash
+python agent.py --server https://servidor-impresion-noez.onrender.com --token token-agente-123 --dry-run
+```
 
-4. Ejecutar el agente de verdad:
+Para imprimir de verdad:
 
-   **Windows** (usa la impresora predeterminada del sistema):
+**Windows** (usa la impresora predeterminada):
 
-   ```bash
-   python agent.py --server https://servidor-impresion-noez.onrender.com --token token-agente-123
-   ```
+```bash
+python agent.py --server https://servidor-impresion-noez.onrender.com --token token-agente-123
+```
 
-   **Linux/macOS** (indicar el nombre exacto de la impresora):
+**Linux/macOS** (indicar el nombre exacto de la impresora):
 
-   ```bash
-   python agent.py --server https://servidor-impresion-noez.onrender.com --token token-agente-123 --printer "Nombre de la impresora"
-   ```
+```bash
+python agent.py --server https://servidor-impresion-noez.onrender.com --token token-agente-123 --printer "Nombre de la impresora"
+```
 
-   Para ver el nombre en Linux: `lpstat -p -d`.
+Para ver el nombre en Linux: `lpstat -p -d`.
 
 ### Recomendaciones para la demo
 
-- Dejar la consola del agente abierta y visible (sirve como evidencia en el video).
+- Dejar la ventana del cliente abierta y visible (sirve como evidencia en el video).
 - Tener la impresora configurada como predeterminada en Windows, con papel y tinta.
-- El agente consulta el servidor cada 5 segundos (`--interval 5`). Si se cambia, usar un número mayor a 0.
 - Si Render "duerme" el servicio, la primera consulta puede tardar ~30–60 segundos; luego se normaliza.
 - Capturas que debe entregar al Integrante 4:
   1. IP fija del equipo (`ipconfig` / configuración de red).
   2. Impresora instalada y compartida.
   3. Cola de impresión con un trabajo en espera o pausado.
-  4. Consola del agente mostrando un trabajo enviado a la impresora.
+  4. Ventana del cliente mostrando un trabajo enviado a la impresora.
 
 ## 3. Integrantes 3 y 4 — Clientes remotos
 

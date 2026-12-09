@@ -12,12 +12,15 @@ Servidor central en Flask que permite a los integrantes subir documentos (PDF/TX
 - Pausar / reanudar la cola y cancelar trabajos.
 - API protegida por token para el agente de impresión.
 - Agente en Python que descarga y envía los trabajos a la impresora local.
+- Cliente de escritorio (Tkinter) para Windows con instalador `.bat`.
 
 ## Estructura
 
 ```
 app.py              Servidor Flask + API del agente
-agent.py            Agente que se ejecuta en la PC de la impresora
+agent.py            Agente por consola (Linux/macOS o uso avanzado)
+agente_gui.pyw      Cliente de escritorio para Windows (Tkinter)
+Iniciar_Cliente.bat Instala dependencias y abre el cliente en Windows
 templates/          Interfaz web (login y cola)
 requirements.txt    Dependencias
 Procfile            Comando de arranque para Render
@@ -40,6 +43,13 @@ Probar el agente sin impresora:
 ```bash
 python agent.py --server http://localhost:5000 --token token-agente-123 --dry-run
 ```
+
+## Cliente para Windows (PC de la impresora)
+
+1. Descargar el repositorio y descomprimirlo.
+2. Doble clic en `Iniciar_Cliente.bat`.
+
+La primera vez crea el entorno virtual e instala las dependencias; después abre la ventana del cliente y se conecta automáticamente. Requiere Python 3.10 o superior instalado con la opción **Add Python to PATH**.
 
 ## Despliegue en Render
 
