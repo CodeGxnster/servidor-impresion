@@ -42,7 +42,21 @@ def send_to_printer(file_path, printer, dry_run):
             else:
                 command += ["-print-to-default"]
             command.append(str(file_path))
-            subprocess.run(command, check=True, timeout=180)
+            result = subprocess.run(command, timeout=180)
+            if result.returncode != 0:
+                errors = {
+                    2: "No se pudo abrir el PDF",
+                    3: "El PDF no permite imprimir",
+                    4: "No hay impresora predeterminada o no existe",
+                    5: "Fallo del controlador de la impresora",
+                    6: "Impresion bloqueada por una politica de Windows",
+                }
+                raise RuntimeError(
+                    errors.get(
+                        result.returncode,
+                        f"SumatraPDF fallo con codigo {result.returncode}",
+                    )
+                )
             return
 
         # Sin SumatraPDF: TXT con Notepad y el resto con el visor predeterminado.
